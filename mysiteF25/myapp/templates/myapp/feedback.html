@@ -1,0 +1,10 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h2>Feedback: Borrow or Purchase</h2>
+<form action="{% url 'myapp:feedback1' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" name="submit2" value="Done" />
+</form>
+{% endblock %}

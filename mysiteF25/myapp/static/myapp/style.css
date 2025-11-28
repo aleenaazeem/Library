@@ -1,0 +1,21 @@
+/* Default page styles */
+body {
+  background-color: #fafafa;
+  color: #222;
+  font-size: 16px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* H1 defaults */
+h1 {
+  font-size: 28px;
+  color: #222;
+  font-weight: 600;
+  margin: 0.25rem 0 1rem;
+}
+
+/* Horizontal nav list items */
+.hbar1 {
+  display: inline;
+  margin: 15px;
+}

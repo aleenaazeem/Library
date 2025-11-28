@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Book Detail</title></head>
+<body>
+  <h2>{{ book.title }}</h2>
+  <p><strong>Price:</strong> {{ book.price }}</p>
+  <p><strong>Publisher:</strong> {{ book.publisher }}</p>
+
+  <p><a href="{% url 'myapp:index' %}">Back to main page</a></p>
+</body>
+</html>

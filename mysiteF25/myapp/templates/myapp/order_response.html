@@ -1,0 +1,32 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Order Confirmation{% endblock %}
+{% block myhdg %}Order Placed Successfully{% endblock %}
+
+{% block content %}
+  <h2 style="color:green;">Thank you for your order!</h2>
+
+  <p><strong>Order ID:</strong> {{ order.id }}</p>
+  <p><strong>Member:</strong> {{ order.member.username }}</p>
+  <p><strong>Order Type:</strong> 
+    {% if order.order_type == 1 %}
+      Borrow
+    {% else %}
+      Purchase
+    {% endif %}
+  </p>
+
+  <h3>Books in your order:</h3>
+  {% if books %}
+    <ul>
+      {% for book in books %}
+        <li>{{ book.title }} — {{ book.publisher.name }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No books were included in this order.</p>
+  {% endif %}
+
+  <hr />
+  <p><a href="{% url 'myapp:index' %}">Return to Home</a></p>
+{% endblock %}

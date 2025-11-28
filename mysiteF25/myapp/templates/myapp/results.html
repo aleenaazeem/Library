@@ -1,0 +1,25 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+<h3>
+    Hello {{ name|default:"Reader" }}
+</h3>
+
+{% if category %}
+    <p>Category selected: <strong>{{ category }}</strong></p>
+{% else %}
+    <p>No category selected. Showing all matching books.</p>
+{% endif %}
+
+<p>Books with price less than or equal to {{ max_price }}:</p>
+
+{% if booklist %}
+    <ul>
+        {% for book in booklist %}
+            <li>{{ book }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No books found matching your criteria.</p>
+{% endif %}
+{% endblock %}

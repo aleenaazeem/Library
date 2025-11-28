@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" type="text/css" href="{% static 'myapp/style.css' %}" />
+    <title>eBook Website - {% block title %}Welcome!{% endblock %}</title>
+  </head>
+
+  <body>
+    <div>
+      <!-- Page heading -->
+      <h1>{% block myhdg %}Hello User{% endblock %}</h1>
+
+      <!-- Main page content -->
+      {% block content %}
+      <p>*** This is the default body section. Replace it in child templates. ***</p>
+      {% endblock %}
+    </div>
+
+    <hr />
+
+    <!-- Navigation Bar -->
+    <div>
+      <ul>
+  <li class="hbar1"><a href="{% url 'myapp:about' %}">Find out about this site</a></li>
+  <li class="hbar1"><a href="{% url 'myapp:index' %}">Click here to return to main page</a></li>
+
+  {% if user.is_authenticated %}
+    <li class="hbar1"><a href="{% url 'myapp:logout' %}">Logout</a></li>
+  {% else %}
+    <li class="hbar1"><a href="{% url 'myapp:login' %}">Login</a></li>
+  {% endif %}
+</ul>
+
+    </div>
+  </body>
+</html>

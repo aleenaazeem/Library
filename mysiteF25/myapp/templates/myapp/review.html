@@ -1,0 +1,30 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Submit Review{% endblock %}
+{% block myhdg %}Review a Book{% endblock %}
+
+{% block content %}
+  <h2 style="color:green;">Book Review Form</h2>
+  <p>Use this form to review a book you have read.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <table>
+      {% for field in form %}
+        <tr>
+          <th>{{ field.label_tag }}</th>
+          <td>
+            {{ field }}
+            {% if field.errors %}
+              <div style="color:red;">{{ field.errors }}</div>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+
+    <button type="submit">Submit Review</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>About</title></head>
+<body>
+  <p>This is an eBook Website.</p>
+
+  <!-- c) Link back to index: first hardcoded, then namespaced -->
+  <p><a href="/myapp/">Back to main page</a></p>
+  <p><a href="{% url 'myapp:index' %}">Back (namespaced)</a></p>
+</body>
+</html>
